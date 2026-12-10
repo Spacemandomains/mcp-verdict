@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews — MCP Verdict</title>
+<meta name="description" content="Tested reviews of MCP servers from the official registry, newest first. Real tool calls, real responses, and a straight verdict: adopt, watch, or pass.">
+<meta property="og:title" content="Reviews — MCP Verdict">
+<meta property="og:description" content="Tested reviews of MCP servers: we run each server live and tell agent builders what it does, how it works, and whether it's worth wiring in.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mcp-verdict.vercel.app/reviews/">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; background:#f7f4ea; color:#161a14; }
+  .mono { font-family:'SF Mono', Consolas, Menlo, monospace; }
+  header { text-align:center; padding:60px 20px 20px; }
+  .kicker { font-family:Consolas, Menlo, monospace; letter-spacing:.3em; font-size:12px; text-transform:uppercase; color:#1d7a3a; font-weight:700; }
+  .kicker a { color:#1d7a3a; text-decoration:none; }
+  h1 { font-size:clamp(40px,7vw,68px); line-height:1.05; margin:16px 0 12px; }
+  .sub { font-size:clamp(16px,2.4vw,20px); max-width:640px; margin:0 auto; line-height:1.55; }
+  section { max-width:880px; margin:0 auto; padding:36px 20px; }
+  .review { display:block; background:#fffdf4; border:2px solid #161a14; border-radius:14px; padding:28px;
+            box-shadow:6px 6px 0 #161a14; margin-bottom:22px; text-decoration:none; color:#161a14; }
+  a.review:hover { box-shadow:3px 3px 0 #161a14; }
+  .review .tag { font-family:Consolas, Menlo, monospace; font-weight:700; color:#1d7a3a; font-size:13px; letter-spacing:.12em; }
+  .review h2 { font-size:30px; margin:10px 0 6px; }
+  .review .registry { font-family:Consolas, Menlo, monospace; font-size:14px; color:#4a5244; }
+  .review p { line-height:1.6; font-size:17px; margin-top:12px; }
+  .badge { display:inline-block; font-family:Helvetica, Arial, sans-serif; font-weight:800; letter-spacing:.15em;
+           font-size:13px; padding:6px 16px; border-radius:999px; vertical-align:middle; margin-left:10px; }
+  .badge.adopt { background:#1d7a3a; color:#f7f4ea; }
+  .badge.testing { background:#efe9d6; color:#4a5244; border:2px solid #4a5244; }
+  .cta { display:inline-block; margin-top:10px; background:#161a14; color:#f7f4ea; text-decoration:none;
+         font-family:Helvetica, Arial, sans-serif; font-weight:700; letter-spacing:.05em;
+         padding:15px 32px; border-radius:999px; font-size:16px; }
+  .cta:hover { background:#1d7a3a; }
+  footer { text-align:center; padding:44px 20px 70px; font-family:Helvetica, Arial, sans-serif; font-size:15px; line-height:2; }
+  footer a { color:#1d7a3a; font-weight:700; text-decoration:none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker"><a href="/">MCP Verdict</a> · Tested Reviews</div>
+  <h1>The verdicts</h1>
+  <p class="sub">We run each server live, call its tools, and publish what actually happened — newest first. We started at the beginning of the registry and we're working forward.</p>
+</header>
+
+<section>
+  <a class="review" href="/reviews/pulse-fetch.html">
+    <div class="tag">REVIEW #2 · TESTED DEC 10, 2026</div>
+    <h2>Pulse Fetch <span class="badge adopt">ADOPT</span></h2>
+    <div class="registry">com.pulsemcp.servers/pulse-fetch · v0.3.3</div>
+    <p>Free, fast, honest errors, smart caching — one scrape tool that returns clean Markdown in about a second, with one default that makes naive agents think it failed. Wire it in with returnOnly mode.</p>
+  </a>
+
+  <div class="review">
+    <div class="tag">REVIEW #1 · IN TESTING</div>
+    <h2>Dialer <span class="badge testing">IN TESTING — TEST CALL PENDING</span></h2>
+    <div class="registry">app.getdialer/dialer</div>
+    <p>The first MCP server ever published to the official registry (Sept 8, 2025) — outbound AI phone calls from your own number. Test call pending; the full review publishes when we've made one. No verdict until we've run it.</p>
+  </div>
+</section>
+
+<section style="text-align:center;">
+  <p style="line-height:1.6; font-size:17px; max-width:580px; margin:0 auto 8px;">Publish a server in the registry? Help agent builders understand it in two minutes.</p>
+  <a class="cta" href="https://mcp-verdict.vercel.app/#review">Get your server reviewed — $79</a>
+</section>
+
+<footer>
+  <strong>Wilfred Lee Jr</strong> · MCP Verdict · <a href="/">Home</a> · <a href="mailto:leewilfred2011@gmail.com">leewilfred2011@gmail.com</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review #2: Pulse Fetch — ADOPT | MCP Verdict</title>
+<meta name="description" content="Tested review of Pulse Fetch (com.pulsemcp.servers/pulse-fetch) v0.3.3: one scrape tool, real calls timed live, free native fetching, and the resource-vs-text gotcha the listing never mentions. Verdict: ADOPT.">
+<meta property="og:title" content="Review #2: Pulse Fetch — ADOPT | MCP Verdict">
+<meta property="og:description" content="We ran Pulse Fetch live: example.com in 1,209ms, cache hits in 215ms, best-in-class error diagnostics — and one default that makes naive agents think it failed. Tested Dec 10, 2026.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mcp-verdict.vercel.app/reviews/pulse-fetch.html">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; background:#f7f4ea; color:#161a14; }
+  .mono { font-family:'SF Mono', Consolas, Menlo, monospace; }
+  header { text-align:center; padding:60px 20px 20px; }
+  .kicker { font-family:Consolas, Menlo, monospace; letter-spacing:.3em; font-size:12px; text-transform:uppercase; color:#1d7a3a; font-weight:700; }
+  .kicker a { color:#1d7a3a; text-decoration:none; }
+  h1 { font-size:clamp(40px,7vw,68px); line-height:1.05; margin:16px 0 12px; }
+  .meta { font-family:Consolas, Menlo, monospace; font-size:14px; color:#4a5244; line-height:1.8; }
+  section { max-width:880px; margin:0 auto; padding:36px 20px; }
+  h2 { font-size:clamp(26px,4vw,36px); margin-bottom:18px; }
+  p { line-height:1.65; font-size:17px; margin-bottom:14px; }
+  .verdictbox { background:#161a14; color:#f7f4ea; border-radius:18px; padding:38px 34px; text-align:center; }
+  .badge { display:inline-block; background:#7fd08f; color:#161a14; font-family:Helvetica, Arial, sans-serif;
+           font-weight:800; letter-spacing:.18em; font-size:20px; padding:10px 30px; border-radius:999px; }
+  .verdictbox p { max-width:640px; margin:20px auto 0; font-size:19px; }
+  table { width:100%; border-collapse:collapse; background:#fffdf4; border:2px solid #161a14; border-radius:14px; overflow:hidden; }
+  th, td { text-align:left; padding:14px 18px; font-size:16px; line-height:1.5; border-bottom:1px solid #ddd5bd; vertical-align:top; }
+  th { font-family:Helvetica, Arial, sans-serif; font-size:13px; letter-spacing:.1em; text-transform:uppercase; background:#efe9d6; }
+  tr:last-child td { border-bottom:none; }
+  .grade { font-family:Consolas, Menlo, monospace; font-weight:700; color:#1d7a3a; white-space:nowrap; }
+  .code { background:#161a14; color:#d8e6d0; border-radius:14px; padding:24px 28px; font-family:Consolas, Menlo, monospace;
+          font-size:14px; line-height:1.7; overflow-x:auto; white-space:pre; margin-bottom:16px; }
+  .code .dim { color:#8fa383; }
+  .code .hl { color:#7fd08f; }
+  .call { background:#fffdf4; border:2px solid #161a14; border-radius:14px; padding:24px 26px; box-shadow:6px 6px 0 #161a14; margin-bottom:18px; }
+  .call .tag { font-family:Consolas, Menlo, monospace; font-weight:700; color:#1d7a3a; font-size:13px; letter-spacing:.1em; }
+  .call p { margin:10px 0 0; }
+  .twocol { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+  .card { background:#fffdf4; border:2px solid #161a14; border-radius:14px; padding:26px; box-shadow:6px 6px 0 #161a14; }
+  .card h3 { font-size:21px; margin-bottom:10px; }
+  ul { list-style:none; }
+  li { padding:10px 0 10px 30px; position:relative; line-height:1.55; font-size:16px; border-bottom:1px solid #ddd5bd; }
+  li:last-child { border-bottom:none; }
+  li::before { content:"✓"; position:absolute; left:4px; color:#1d7a3a; font-weight:700; }
+  .skip li::before { content:"✕"; color:#b03a2e; }
+  .cta { display:inline-block; margin-top:10px; background:#161a14; color:#f7f4ea; text-decoration:none;
+         font-family:Helvetica, Arial, sans-serif; font-weight:700; letter-spacing:.05em;
+         padding:15px 32px; border-radius:999px; font-size:16px; }
+  .cta:hover { background:#1d7a3a; }
+  footer { text-align:center; padding:44px 20px 70px; font-family:Helvetica, Arial, sans-serif; font-size:15px; line-height:2; }
+  footer a { color:#1d7a3a; font-weight:700; text-decoration:none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker"><a href="/">MCP Verdict</a> · <a href="/reviews/">Reviews</a> · Review #2</div>
+  <h1>Pulse Fetch</h1>
+  <div class="meta">com.pulsemcp.servers/pulse-fetch<br>
+  Tested live Dec 10, 2026 · npm @pulsemcp/pulse-fetch v0.3.3 · local stdio · no API keys configured</div>
+</header>
+
+<section>
+  <div class="verdictbox">
+    <span class="badge">ADOPT</span>
+    <p>Free, fast, honest errors, smart caching — wire it in with <span class="mono">returnOnly</span> mode, and add a Firecrawl key only if you hit JS-heavy or protected sites.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Scorecard</h2>
+  <table>
+    <tr><th>What we graded</th><th>Grade</th><th>Why</th></tr>
+    <tr><td>Does what it claims</td><td class="grade">STRONG</td><td>Every fetch returned clean Markdown, fast, with the strategy named in the response.</td></tr>
+    <tr><td>Setup friction</td><td class="grade">LOW</td><td>One npx command, zero keys needed to start. First initialize takes ~5s while it runs auth health checks.</td></tr>
+    <tr><td>Cost clarity</td><td class="grade">CLEAR</td><td>Native fetching is free. The paid strategies need your own Firecrawl/BrightData keys — stated in the tool description, not hidden.</td></tr>
+    <tr><td>Error behavior</td><td class="grade">BEST-IN-CLASS</td><td>A bad domain failed in 790ms with full diagnostics: strategies attempted, per-strategy errors, timing.</td></tr>
+    <tr><td>Docs vs reality</td><td class="grade">MOSTLY HONEST</td><td>The tool description documents its modes well. The registry listing tells you almost none of it — see the gap section below.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>What it does</h2>
+  <p>Pulse Fetch gives your agent one tool, <span class="mono">scrape</span>: hand it a URL, get back the page as cleaned Markdown. Under the hood it picks between three fetching strategies — <strong>native</strong> (direct fetch, free), <strong>firecrawl</strong> (JavaScript rendering, needs your FIRECRAWL_API_KEY), and <strong>brightdata</strong> (heavily protected sites, needs your BRIGHTDATA_API_KEY) — falls back automatically when one fails, caches results as MCP Resources, and remembers which strategy worked for each domain.</p>
+  <p>It's the second server ever published to the official MCP Registry, from the PulseMCP team that helps maintain the registry itself.</p>
+</section>
+
+<section>
+  <h2>The tools</h2>
+  <table>
+    <tr><th>Tool</th><th>Takes</th><th>Returns</th></tr>
+    <tr>
+      <td class="mono"><strong>scrape</strong></td>
+      <td><span class="mono">url</span> (required) · <span class="mono">timeout</span> (default 60000ms) · <span class="mono">maxChars</span> (default 100000) · <span class="mono">startIndex</span> (pagination) · <span class="mono">resultHandling</span> (saveOnly / saveAndReturn / returnOnly) · <span class="mono">forceRescrape</span> · <span class="mono">cleanScrape</span> (default true)</td>
+      <td>Cleaned Markdown of the page — as plain text in returnOnly mode, or as an embedded MCP Resource by default (see gotcha #1). Errors return <span class="mono">isError: true</span> with per-strategy diagnostics.</td>
+    </tr>
+  </table>
+</section>
+
+<section>
+  <h2>Real calls</h2>
+  <p>Every number below is from our live test run on Dec 10, 2026 — native strategy, no API keys configured.</p>
+
+  <div class="call">
+    <div class="tag">INITIALIZE · 4.9s FIRST BOOT</div>
+    <p>Server identifies as <span class="mono">@pulsemcp/pulse-fetch 0.3.3</span>. The slow first boot is auth health checks at startup — budget for it in your client timeout.</p>
+  </div>
+
+  <div class="call">
+    <div class="tag">SCRAPE · THREE LIVE FETCHES</div>
+    <p><span class="mono">example.com</span> — <strong>1,209ms</strong> · <span class="mono">mcp-verdict.vercel.app</span> — <strong>902ms</strong> · Wikipedia's Model Context Protocol article — <strong>1,829ms</strong>. All returned clean Markdown.</p>
+  </div>
+
+  <div class="call">
+    <div class="tag">SCRAPE · returnOnly MODE · 617ms</div>
+    <div class="code" style="margin-top:14px;">scrape({ url: "https://example.com", resultHandling: "returnOnly" })
+
+<span class="dim">→</span> "This domain is for use in documentation examples
+   without needing permission. This is not a service;
+   avoid relying on it for testing and monitoring purposes.
+
+   ---
+   <span class="hl">Scraped using: native</span>"</div>
+    <p>Plain text, with the strategy named in a footer. This is the mode simple agents should use.</p>
+  </div>
+
+  <div class="call">
+    <div class="tag">CACHE · REPEAT CALL 215ms · forceRescrape 233ms</div>
+    <p>A second call for the same URL came back from cache in <strong>215ms</strong>. Forcing a fresh scrape took <strong>233ms</strong>. Caching is real and it is fast.</p>
+  </div>
+
+  <div class="call">
+    <div class="tag">ERROR CASE · BAD DOMAIN · 790ms</div>
+    <p>A nonexistent domain returned <span class="mono">isError: true</span> in <strong>790ms</strong> with full diagnostics — strategies attempted, the error from each one, and per-strategy timing. This is how every MCP server should fail: fast, and telling you exactly what it tried.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Setup &amp; cost</h2>
+  <div class="code">npx @pulsemcp/pulse-fetch</div>
+  <p>That's the whole install. <strong>Native fetching is free</strong> and needs no keys — it handled every site in our test. The two stronger strategies are bring-your-own-key: set <span class="mono">FIRECRAWL_API_KEY</span> for JavaScript-rendered pages, <span class="mono">BRIGHTDATA_API_KEY</span> for heavily protected sites. You pay those providers directly; Pulse Fetch itself charges nothing.</p>
+</section>
+
+<section>
+  <h2>Best for / skip if</h2>
+  <div class="twocol">
+    <div class="card">
+      <h3>Best for</h3>
+      <ul>
+        <li>Agents that read public web pages and need clean Markdown, not raw HTML</li>
+        <li>Research and summarization pipelines where repeat fetches are common — the cache earns its keep</li>
+        <li>Builders who want honest, debuggable failures instead of silent empty results</li>
+      </ul>
+    </div>
+    <div class="card skip">
+      <h3>Skip if</h3>
+      <ul>
+        <li>Your targets are JS-heavy or bot-protected and you won't bring a Firecrawl/BrightData key — free mode is a smart direct fetcher, not an anti-bot bypass</li>
+        <li>Your client can't handle MCP Resources and you won't set returnOnly (see gotcha #1)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What the listing doesn't tell you</h2>
+  <ul>
+    <li><strong>The default response is a resource, not text.</strong> Default <span class="mono">resultHandling: "saveAndReturn"</span> returns content type <span class="mono">"resource"</span> with a <span class="mono">memory://</span> URI. A naive client reading <span class="mono">content[0].text</span> gets an empty string and concludes the call failed. It didn't — set <span class="mono">resultHandling: "returnOnly"</span> for simple agents.</li>
+    <li><strong>Anti-bot and JS rendering are not included free.</strong> Firecrawl and BrightData need your own paid API keys. Out of the box, Pulse Fetch is a smart direct fetcher with fallback and caching.</li>
+    <li><strong>Cleaned Markdown still carries some boilerplate.</strong> The Wikipedia fetch kept language and nav links at the top. Better than raw HTML by a mile — not perfectly clean.</li>
+    <li><strong>First initialize takes ~5 seconds</strong> while the server runs auth health checks at startup. If your client has an aggressive connect timeout, you'll blame the server for your own config.</li>
+  </ul>
+</section>
+
+<section style="text-align:center;">
+  <h2>Get your server reviewed</h2>
+  <p style="max-width:580px; margin:0 auto 8px;">One tested review like this one, live within 48 hours — real calls, real responses, and a verdict agent builders can act on.</p>
+  <a class="cta" href="https://mcp-verdict.vercel.app/#review">Order a tested review — $79</a>
+</section>
+
+<footer>
+  Tested live Dec 10, 2026 · Publisher was offered a pre-publication look · Verdicts are ours; publishers get factual corrections, not verdict vetoes.<br>
+  <strong>Wilfred Lee Jr</strong> · MCP Verdict · <a href="/reviews/">All reviews</a> · <a href="mailto:leewilfred2011@gmail.com">leewilfred2011@gmail.com</a>
+</footer>
+
+</body>
+</html>

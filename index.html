@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCP Verdict — Tested Reviews of MCP Servers</title>
+<meta name="description" content="The official MCP Registry gives every server 100 characters. MCP Verdict actually runs the server and tells agent builders what it does, how to use it, and whether it's worth wiring in.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; background:#f7f4ea; color:#161a14; }
+  .mono { font-family:'SF Mono', Consolas, Menlo, monospace; }
+  header { text-align:center; padding:70px 20px 34px; }
+  .kicker { font-family:Consolas, Menlo, monospace; letter-spacing:.3em; font-size:12px; text-transform:uppercase; color:#1d7a3a; font-weight:700; }
+  h1 { font-size:clamp(44px,8vw,82px); line-height:1.02; margin:18px 0 14px; }
+  h1 .green { color:#1d7a3a; }
+  .sub { font-size:clamp(17px,2.6vw,22px); max-width:680px; margin:0 auto; line-height:1.55; }
+  .cta { display:inline-block; margin-top:34px; background:#161a14; color:#f7f4ea; text-decoration:none;
+         font-family:Helvetica, Arial, sans-serif; font-weight:700; letter-spacing:.05em;
+         padding:16px 34px; border-radius:999px; font-size:16px; }
+  .cta:hover { background:#1d7a3a; }
+  section { max-width:880px; margin:0 auto; padding:44px 20px; }
+  h2 { font-size:clamp(28px,4.5vw,40px); margin-bottom:20px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .card { background:#fffdf4; border:2px solid #161a14; border-radius:14px; padding:26px; box-shadow:6px 6px 0 #161a14; }
+  .card .tag { font-family:Consolas, Menlo, monospace; font-weight:700; color:#1d7a3a; font-size:13px; letter-spacing:.12em; }
+  .card h3 { font-size:22px; margin:10px 0 8px; }
+  .card p { line-height:1.55; font-size:16px; }
+  .listing { background:#161a14; color:#d8e6d0; border-radius:14px; padding:28px 30px; font-family:Consolas, Menlo, monospace; font-size:15px; line-height:1.7; overflow-x:auto; }
+  .listing .dim { color:#8fa383; }
+  .listing .bad { color:#f2c14e; }
+  .pricebox { background:#161a14; color:#f7f4ea; border-radius:18px; padding:44px 34px; text-align:center; }
+  .pricebox h2 { color:#f7f4ea; }
+  .price { font-size:clamp(52px,9vw,88px); font-weight:700; color:#7fd08f; line-height:1; }
+  .pricebox p { max-width:580px; margin:16px auto 0; line-height:1.6; font-size:17px; }
+  .pricebox .cta { background:#7fd08f; color:#161a14; }
+  .pricebox .cta:hover { background:#f7f4ea; }
+  ul { list-style:none; }
+  li { padding:12px 0 12px 32px; position:relative; line-height:1.55; font-size:17px; border-bottom:1px solid #ddd5bd; }
+  li::before { content:"✓"; position:absolute; left:6px; color:#1d7a3a; font-weight:700; }
+  footer { text-align:center; padding:50px 20px 70px; font-family:Helvetica, Arial, sans-serif; font-size:15px; line-height:2; }
+  footer a { color:#1d7a3a; font-weight:700; text-decoration:none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">MCP Verdict</div>
+  <h1>The registry gives every server <span class="green">100 characters.</span><br>We give you the truth.</h1>
+  <p class="sub">Tested reviews of MCP servers from the official registry. We actually run the server, call its tools, and tell agent builders what it does, how to use it, and whether it's worth wiring in.</p>
+  <a class="cta" href="#review">Get your server reviewed — $79</a>
+</header>
+
+<section>
+  <h2>The problem</h2>
+  <div class="listing">
+    <span class="dim">name:</span> app.getdialer/dialer<br>
+    <span class="dim">description:</span> <span class="bad">"An MCP server that provides your you make outbound phone calls using your own phone number"</span><br>
+    <span class="dim">tools:</span> ??? &nbsp; <span class="dim">setup:</span> ??? &nbsp; <span class="dim">cost:</span> ??? &nbsp; <span class="dim">use it when:</span> ???
+  </div>
+  <p style="margin-top:20px; line-height:1.6; font-size:17px;">That's the first server ever published to the official MCP Registry — and like almost every listing, it leaves a builder guessing. Directories copy the same 100 characters around. Nobody runs the thing.</p>
+</section>
+
+<section>
+  <h2>What a tested review covers</h2>
+  <div class="cards">
+    <div class="card"><div class="tag">01 / WHAT IT DOES</div><h3>Plain builder language</h3>
+      <p>Not the marketing sentence — what the server actually does when your agent calls it.</p></div>
+    <div class="card"><div class="tag">02 / REAL CALLS</div><h3>Tools, tested live</h3>
+      <p>Every main tool, with a real example call and the real response it returned. No scraped descriptions.</p></div>
+    <div class="card"><div class="tag">03 / SETUP &amp; COST</div><h3>What it takes</h3>
+      <p>Install steps, API keys, pricing model — free, per-call, or bring-your-own-key — stated plainly.</p></div>
+    <div class="card"><div class="tag">04 / THE VERDICT</div><h3>Worth wiring in?</h3>
+      <p>Best use case, who should skip it, and a straight verdict: adopt, watch, or pass.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Why us</h2>
+  <ul>
+    <li>We publish in the registry ourselves — six-plus servers live under <span class="mono">io.github.Spacemandomains</span>, including paid x402 endpoints.</li>
+    <li>Review #1 is <strong>Dialer</strong> — the first MCP server ever published (Sept 8, 2025). Review #2 is <strong>Pulse Fetch</strong>, published 30 minutes later. We start at the beginning and work forward.</li>
+    <li>Reviews are free for builders to read. Publishers pay for the tested review — because a builder who understands your server in two minutes installs it. One who has to guess moves on.</li>
+  </ul>
+</section>
+
+<section id="review">
+  <div class="pricebox">
+    <h2>Get your server reviewed</h2>
+    <div class="price">$79</div>
+    <p>One tested review, live within 48 hours: what it does, real tool calls, setup and cost, best use case, and the verdict. Posted publicly and shared where agent builders read. Add a video walkthrough for $149 total.</p>
+    <a class="cta" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=wilfred.leeux9%40gmail.com&amp;item_name=MCP+Verdict+-+Tested+Review&amp;amount=79.00&amp;currency_code=USD&amp;no_shipping=1" target="_blank" rel="noopener">Order a tested review — $79</a>
+    <p style="font-size:15px;">After checkout, email us your registry server name and we start testing.</p>
+  </div>
+</section>
+
+<footer>
+  <strong>Wilfred Lee Jr</strong> · MCP Verdict<br>
+  <a href="mailto:leewilfred2011@gmail.com">leewilfred2011@gmail.com</a>
+</footer>
+
+</body>
+</html>
